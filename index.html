@@ -330,10 +330,10 @@ body {
 // ── CONFIG ───────────────────────────────────────────────────────────────────
 const LOCATIONS = [
   { code:'HSC', name:'Harvard Campus',     zip:'02138', lat:42.3770, lon:-71.1167, indoor:true  },
-  { code:'PRU', name:'Prudential Mall',    zip:'02199', lat:42.3467, lon:-71.0822, indoor:true  },
-  { code:'HFI', name:'Kendall / MIT',      zip:'02139', lat:42.3626, lon:-71.0940, indoor:false },
+  { code:'PRU', name:'Prudential Center',    zip:'02199', lat:42.3467, lon:-71.0822, indoor:true  },
+  { code:'HFI', name:'Central Square',      zip:'02139', lat:42.3626, lon:-71.0940, indoor:false },
   { code:'FIN', name:'Financial District', zip:'02110', lat:42.3573, lon:-71.0523, indoor:false },
-  { code:'KEE', name:'Food Hall',          zip:'02142', lat:42.3682, lon:-71.0815, indoor:true  },
+  { code:'KEE', name:'Kendall Food Hall',          zip:'02142', lat:42.3682, lon:-71.0815, indoor:true  },
 ];
 
 const THR = {
@@ -346,19 +346,35 @@ const THR = {
 
 // Update these from weather_impact_report.txt after running analyze_weather_sales.py
 const IMPACT = {
-  cold: { mild:6,  moderate:13, severe:22 },
-  heat: { mild:5,  moderate:12, severe:15 },
-  rain: { mild:5,  moderate:10, severe:14 },
-  snow: { mild:7,  moderate:15, severe:25 },
-};
+  "cold": {
+    "mild": 5,
+    "moderate": 7,
+    "severe": 6
+  },
+  "heat": {
+    "mild": 2,
+    "moderate": 12,
+    "severe": 15
+  },
+  "rain": {
+    "mild": 4,
+    "moderate": 7,
+    "severe": 2
+  },
+  "snow": {
+    "mild": 7,
+    "moderate": 1,
+    "severe": 3
+  }
+}
 
 const TIMING_MULT = {
-  lunch_heavy: 1.5,
-  lunch_light: 1.2,
-  off_peak:    0.6,
-  dry:         1.0,
-  snow:        1.0,
-};
+  "lunch_heavy": 0.3,
+  "lunch_light": 0.65,
+  "off_peak": 0.45,
+  "dry": 1.0,
+  "snow": 1.0
+}
 
 const LOC_OVERRIDES = {
   HSC: { rain: { mild:+5, moderate:+7, severe:+3 } },
